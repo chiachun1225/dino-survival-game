@@ -109,7 +109,18 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script>
+		(function () {
+			var _origFetch = window.fetch;
+			window.fetch = function (url, opts) {
+				if (typeof url === 'string' && (url.indexOf('index.pck') !== -1 || url.indexOf('index.wasm') !== -1) && url.indexOf('?v=') === -1) {
+					url += (url.indexOf('?') === -1 ? '?' : '&') + 'v=202612030816';
+				}
+				return _origFetch.call(this, url, opts);
+			};
+		})();
+		</script>
+		<script src="index.js?v=202612030816"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":32823408,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
